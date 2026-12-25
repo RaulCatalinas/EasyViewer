@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart'
+import 'package:material_ui/material_ui.dart'
     show BuildContext, Dialog, SizedBox, showDialog;
 
 import '/screens/settings_screen.dart' show SettingsScreen;

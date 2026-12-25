@@ -1,6 +1,6 @@
-import 'package:fluikit/widgets.dart'
-    show FluiProgressBar, FluiProgressBarState, FluiText;
-import 'package:flutter/material.dart'
+import 'package:fluikit/widgets.dart' show FluiProgressIndicator, FluiText;
+import 'package:logkeeper/logkeeper.dart' show LogKeeper;
+import 'package:material_ui/material_ui.dart'
     show
         BoxFit,
         BuildContext,
@@ -9,7 +9,6 @@ import 'package:flutter/material.dart'
         Color,
         Column,
         Expanded,
-        GlobalKey,
         Icon,
         Icons,
         Image,
@@ -19,7 +18,6 @@ import 'package:flutter/material.dart'
         State,
         StatefulWidget,
         Widget;
-import 'package:logkeeper/logkeeper.dart' show LogKeeper;
 
 class VideoInfoCard extends StatefulWidget {
   final String? title;
@@ -36,7 +34,7 @@ class VideoInfoCard extends StatefulWidget {
 }
 
 class VideoInfoCardState extends State<VideoInfoCard> {
-  static final _progressBarKey = GlobalKey<FluiProgressBarState>();
+  //static final _progressBarKey = GlobalKey<FluiProgressIndicator>();
 
   @override
   Widget build(BuildContext context) {
@@ -76,9 +74,10 @@ class VideoInfoCardState extends State<VideoInfoCard> {
                     maxLines: 2,
                   ),
                   const SizedBox(height: 16),
-                  FluiProgressBar(
-                    key: _progressBarKey,
-                    progressBarColor: Color.fromRGBO(232, 69, 60, 1.0),
+                  FluiProgressIndicator(
+                    shape: .linear,
+                    //key: _progressBarKey,
+                    color: Color.fromRGBO(232, 69, 60, 1.0),
                   ),
                 ],
               ),
@@ -89,5 +88,5 @@ class VideoInfoCardState extends State<VideoInfoCard> {
     );
   }
 
-  void toggleDownloadState() => _progressBarKey.currentState?.toggleState();
+  void toggleDownloadState() => print('Toggling state');
 }

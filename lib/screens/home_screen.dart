@@ -1,11 +1,8 @@
 import 'package:fluikit/widgets.dart'
-    show
-        FluiAppBar,
-        FluiInput,
-        FluiInputState,
-        FluiStatefulTextButton,
-        FluiStatefulTextButtonState;
-import 'package:flutter/material.dart'
+    show FluiAppBar, FluiInput, FluiInputState, FluiButton;
+import 'package:flutter_themed/flutter_themed.dart' show Themed;
+import 'package:logkeeper/logkeeper.dart' show LogKeeper;
+import 'package:material_ui/material_ui.dart'
     show
         BuildContext,
         ButtonStyle,
@@ -28,8 +25,6 @@ import 'package:flutter/material.dart'
         Widget,
         WidgetState,
         WidgetStateProperty;
-import 'package:flutter_themed/flutter_themed.dart' show Themed;
-import 'package:logkeeper/logkeeper.dart' show LogKeeper;
 
 import '/components/footer.dart' show Footer;
 import '/components/select_download_format.dart'
@@ -56,8 +51,8 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   static final _inputDirectoryKey = GlobalKey<FluiInputState>();
   static final _inputUrlsKey = GlobalKey<FluiInputState>();
-  static final _buttonDirectoryKey = GlobalKey<FluiStatefulTextButtonState>();
-  static final _buttonDownloadKey = GlobalKey<FluiStatefulTextButtonState>();
+  // static final _buttonDirectoryKey = GlobalKey<FluiButton>();
+  // static final _buttonDownloadKey = GlobalKey<FluiButton>();
   static final _downloadFormatKey = GlobalKey<SelectDownloadFormatState>();
   static final _format = ValueNotifier<DownloadType>(.video);
   static final _videoInfoCardKey = GlobalKey<VideoInfoCardState>();
@@ -97,8 +92,7 @@ class _HomeScreenState extends State<HomeScreen> {
             children: [
               FluiInput(
                 key: _inputUrlsKey,
-                placeholder: AppLocalizations.of(context)!.placeholder_url,
-                isMultiline: true,
+                hintText: AppLocalizations.of(context)!.placeholder_url,
                 autofocus: true,
                 maxLines: 2,
                 borderColor: .fromRGBO(232, 69, 60, 0.7),
@@ -118,14 +112,12 @@ class _HomeScreenState extends State<HomeScreen> {
                 children: [
                   Expanded(
                     child: FluiInput(
-                      label: AppLocalizations.of(
-                        context,
-                      )!.input_directory_label,
+                      label: AppLocalizations.of(context)!
+                          .input_directory_label,
                       labelFontSize: 16,
                       key: _inputDirectoryKey,
-                      placeholder: AppLocalizations.of(
-                        context,
-                      )!.placeholder_directory,
+                      hintText: AppLocalizations.of(context)!
+                          .placeholder_directory,
                       readOnly: true,
                       initialValue: UserPreferencesManager.getPreference(
                         UserPreferencesKeys.downloadDirectory,
@@ -135,8 +127,9 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                   const SizedBox(width: 16),
 
-                  FluiStatefulTextButton(
-                    key: _buttonDirectoryKey,
+                  FluiButton(
+                    variant: .text,
+                    //key: _buttonDirectoryKey,
                     text: AppLocalizations.of(context)!.select_directory,
                     borderRadius: .circular(15.0),
                     backgroundColor: Themed.isDarkMode
@@ -163,8 +156,9 @@ class _HomeScreenState extends State<HomeScreen> {
               SizedBox(
                 width: double.infinity,
                 height: 50,
-                child: FluiStatefulTextButton(
-                  key: _buttonDownloadKey,
+                child: FluiButton(
+                  variant: .text,
+                  //key: _buttonDownloadKey,
                   backgroundColor: const .fromRGBO(232, 69, 60, 1.0),
                   foregroundColor: Colors.white,
                   fontSize: 20,
@@ -200,8 +194,8 @@ class _HomeScreenState extends State<HomeScreen> {
 
   void _toggleStateWidgets() {
     _inputUrlsKey.currentState?.toggleEnabled();
-    _buttonDirectoryKey.currentState?.toggleEnabled();
-    _buttonDownloadKey.currentState?.toggleEnabled();
+    // _buttonDirectoryKey.currentState?.toggleEnabled();
+    // _buttonDownloadKey.currentState?.toggleEnabled();
     _videoInfoCardKey.currentState?.toggleDownloadState();
     _downloadFormatKey.currentState?.toggleEnabled();
   }

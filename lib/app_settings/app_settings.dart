@@ -1,8 +1,7 @@
 class WindowSettings {
-  static const double width = 830;
-  static const double height = 730;
+  static const double width = 1_000;
+  static const double height = 750;
+  static const double minWidth = 830;
+  static const double minHeight = 730;
   static const title = 'EasyViewer';
-  static const resizable = false;
-  static const maximizable = false;
-  static const centered = true;
 }

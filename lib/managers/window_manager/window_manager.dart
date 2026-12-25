@@ -1,24 +1,52 @@
-import 'dart:ui' show Size;
+import 'dart:async' show FutureOr;
 
-import 'package:logkeeper/logkeeper.dart' show LogKeeper;
-import 'package:window_manager/window_manager.dart';
+import 'package:easyviewer/l10n/app_localizations.dart' show AppLocalizations;
+import 'package:fluikit/dialogs.dart' show FluiConfirmDialog;
+import 'package:material_ui/material_ui.dart'
+    show GlobalKey, NavigatorState, Size;
+import 'package:window_manager/window_manager.dart'
+    show SizeToNative, WindowCloseRequestedEvent, WindowManager;
 
-import '/app_settings/app_settings.dart' show WindowSettings;
+void configureWindow({
+  required String title,
+  required double width,
+  required double height,
+  required double minWidth,
+  required double minHeight,
+  bool animate = false,
+}) {
+  final window = WindowManager.instance.getCurrent()!;
 
-Future<void> configureWindow() async {
-  LogKeeper.info('Configuring window...');
+  window.title = title;
+  window.setSize(Size(width, height).toNative(), animate);
+  window.minimumSize = Size(minWidth, minHeight).toNative();
+  window.center();
+  window.show();
+}
 
-  const windowOptions = WindowOptions(
-    size: Size(WindowSettings.width, WindowSettings.height),
-    center: WindowSettings.centered,
-    title: WindowSettings.title,
-  );
+void configureWindowCloseGuard({
+  required GlobalKey<NavigatorState> navigatorKey,
+  FutureOr<void> Function()? onClose,
+}) {
+  final window = WindowManager.instance.getCurrent()!;
 
-  await windowManager.waitUntilReadyToShow(windowOptions, () async {
-    await windowManager.setResizable(WindowSettings.resizable);
-    await windowManager.setMaximizable(WindowSettings.maximizable);
-    await windowManager.show();
+  window.addListener((event) async {
+    if (event is! WindowCloseRequestedEvent) return;
+
+    final context = navigatorKey.currentContext;
+
+    if (context == null) return;
+
+    final l10n = AppLocalizations.of(context)!;
+
+    final shouldClose = await FluiConfirmDialog.show(
+      context,
+      title: l10n.exit_confirmation_title,
+      content: AppLocalizations.of(context)!.exit_confirmation_body,
+      confirmText: l10n.yes_option,
+      onConfirmed: onClose,
+    );
+
+    if (shouldClose != true) event.request.cancel();
   });
-
-  LogKeeper.info('Window configured successfully.');
 }

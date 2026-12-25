@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '/enums/user_preferences.dart' show UserPreferencesKeys;
 import 'user_preferences_manager.dart' show UserPreferencesManager;

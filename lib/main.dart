@@ -2,8 +2,13 @@
 
 import 'dart:io' show Platform;
 
+import 'package:easyviewer/app_settings/app_settings.dart';
 import 'package:fluikit/dialogs.dart' show FluiInfoDialog;
-import 'package:flutter/material.dart'
+import 'package:flutter_themed/flutter_themed.dart'
+    show Themed, ThemeStorageAdapter;
+import 'package:flutter_themed/themed_app.dart' show ThemedApp;
+import 'package:logkeeper/logkeeper.dart' show LogKeeper;
+import 'package:material_ui/material_ui.dart'
     show
         BuildContext,
         Locale,
@@ -14,14 +19,8 @@ import 'package:flutter/material.dart'
         WidgetsBindingObserver,
         WidgetsFlutterBinding,
         runApp;
-import 'package:flutter_themed/flutter_themed.dart'
-    show Themed, ThemeStorageAdapter;
-import 'package:flutter_themed/themed_app.dart' show ThemedApp;
-import 'package:logkeeper/logkeeper.dart' show LogKeeper;
-import 'package:window_close_guard/window_close_guard.dart'
-    show WindowCloseGuard, CloseDialogConfig;
-import 'package:window_manager/window_manager.dart';
 
+import 'constants/global_keys.dart' show rootNavigatorKey;
 import 'constants/version.dart' show installedVersion;
 import 'core/interact_api.dart' show InteractApi;
 import 'enums/user_preferences.dart' show UserPreferencesKeys;
@@ -30,7 +29,8 @@ import 'managers/user_preferences_manager/language_manager.dart'
     show LanguageManager;
 import 'managers/user_preferences_manager/user_preferences_manager.dart'
     show UserPreferencesManager;
-import 'managers/window_manager/window_manager.dart' show configureWindow;
+import 'managers/window_manager/window_manager.dart'
+    show configureWindow, configureWindowCloseGuard;
 import 'screens/home_screen.dart' show HomeScreen;
 import 'update/update_manager.dart' show UpdateManager;
 
@@ -52,7 +52,6 @@ void main() async {
 
     await Future.wait([
       InteractApi.initialize(),
-      windowManager.ensureInitialized(),
       UserPreferencesManager.initialize(),
     ]);
 
@@ -61,7 +60,13 @@ void main() async {
     LogKeeper.info('🚀 Starting EasyViewer ($installedVersion)...');
     LogKeeper.info('Platform: ${Platform.operatingSystem}');
 
-    await configureWindow();
+    configureWindow(
+      title: 'EasyViewer',
+      width: WindowSettings.width,
+      height: WindowSettings.height,
+      minWidth: WindowSettings.minWidth,
+      minHeight: WindowSettings.minHeight,
+    );
 
     LogKeeper.info('📱 Launching UI...');
 
@@ -121,32 +126,18 @@ class MyHomePage extends StatefulWidget {
 }
 
 class _MyHomePageState extends State<MyHomePage> {
-  bool _hasInitialized = false;
-
   @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
+  void initState() {
+    super.initState();
 
-    if (!_hasInitialized) {
-      _hasInitialized = true;
+    configureWindowCloseGuard(
+      navigatorKey: rootNavigatorKey,
+      onClose: () async => await LogKeeper.saveLogs(),
+    );
 
-      WindowCloseGuard.initialize(
-        context: context,
-        onClose: () async {
-          await UserPreferencesManager.savePreferences();
-          await LogKeeper.saveLogs();
-        },
-        dialogConfigBuilder: () => CloseDialogConfig(
-          title: AppLocalizations.of(context)!.exit_confirmation_title,
-          content: AppLocalizations.of(context)!.exit_confirmation_body,
-          confirmText: AppLocalizations.of(context)!.yes_option,
-        ),
-      );
-
-      WidgetsBinding.instance.addPostFrameCallback((_) async {
-        await _initializeApp();
-      });
-    }
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      await _initializeApp();
+    });
   }
 
   Future<void> _initializeApp() async {
@@ -189,7 +180,7 @@ class _MyHomePageState extends State<MyHomePage> {
         context,
         title: AppLocalizations.of(context)!.whats_new_title,
         content: AppLocalizations.of(context)!.whats_new_body,
-        onPressed: () {
+        onDismissed: () {
           UserPreferencesManager.setPreference(
             UserPreferencesKeys.whatsNewShown,
             true,
@@ -203,7 +194,7 @@ class _MyHomePageState extends State<MyHomePage> {
         context,
         title: AppLocalizations.of(context)!.liability_notice_title,
         content: AppLocalizations.of(context)!.liability_notice_body,
-        onPressed: () {
+        onDismissed: () {
           UserPreferencesManager.setPreference(
             UserPreferencesKeys.disclaimerShown,
             true,

@@ -4,33 +4,35 @@ publish_to: "none"
 version: 3.0.0
 
 environment:
-  sdk: ^3.10.0
+  sdk: ^3.14.0
+  flutter: ">=3.50.0"
 
 dependencies:
   flutter:
     sdk: flutter
-  window_manager: ^0.5.1
-  intl: ^0.20.2
+  window_manager: ^0.7.2
+  intl: ^0.20.3
   path: ^1.9.1
-  url_launcher: ^6.3.2
-  file_picker: ^11.0.1
-  path_provider: ^2.1.5
-  http: ^1.5.0
+  url_launcher: ^6.3.3
+  file_picker: ^13.6.3
+  path_provider: ^2.1.7
+  http: ^1.7.0
   youtube_explode_dart: ^3.1.0
   flutter_localizations:
     sdk: flutter
-  pub_semver: ^2.2.0
+  pub_semver: ^2.2.1
   ffmpeg_kit_flutter_minimal: ^6.0.8
-  shared_preferences: ^2.5.3
-  logkeeper: ^1.3.0
+  shared_preferences: ^2.5.6
+  logkeeper: ^1.4.0
   fluikit:
     git:
       url: https://github.com/RaulCatalinas/Fluikit.git
       ref: main
-  flutter_themed: ^1.2.0
+  flutter_themed: ^2.0.0
   system_info3: ^4.0.2
-  window_close_guard: ^1.1.0
   font_awesome_flutter: ^11.0.0
+
+  material_ui: 1.14.0
 
 dev_dependencies:
   flutter_test:

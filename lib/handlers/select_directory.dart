@@ -1,7 +1,7 @@
 import 'package:easyviewer/enums/user_preferences.dart';
 import 'package:easyviewer/managers/user_preferences_manager/user_preferences_manager.dart';
 import 'package:file_picker/file_picker.dart' show FilePicker;
-import 'package:flutter/material.dart' show BuildContext;
+import 'package:material_ui/material_ui.dart' show BuildContext;
 import 'package:logkeeper/logkeeper.dart' show LogKeeper;
 
 import '/l10n/app_localizations.dart' show AppLocalizations;

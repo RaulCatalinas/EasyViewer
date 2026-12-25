@@ -1,6 +1,7 @@
 import 'package:fluikit/widgets.dart'
-    show FluiDropdown, FluiSwitch, FluiText, FluiTextButton;
-import 'package:flutter/material.dart'
+    show FluiDropdown, FluiSwitch, FluiText, FluiButton;
+import 'package:flutter_themed/flutter_themed.dart' show Themed;
+import 'package:material_ui/material_ui.dart'
     show
         BuildContext,
         Column,
@@ -11,7 +12,6 @@ import 'package:flutter/material.dart'
         StatelessWidget,
         ValueListenableBuilder,
         Widget;
-import 'package:flutter_themed/flutter_themed.dart' show Themed;
 
 import '/components/section.dart' show Section;
 import '/constants/version.dart' show installedVersion;
@@ -88,7 +88,7 @@ class SettingsScreen extends StatelessWidget {
                       fontSize: 16,
                     ),
                     FluiSwitch(
-                      defaultValue: UserPreferencesManager.getPreference(
+                      initialValue: UserPreferencesManager.getPreference(
                         UserPreferencesKeys.automaticNotifications,
                       ),
                       activatedColor: const .fromRGBO(232, 69, 60, 1.0),
@@ -111,15 +111,15 @@ class SettingsScreen extends StatelessWidget {
                   mainAxisAlignment: .spaceBetween,
                   children: [
                     FluiText(
-                      text: AppLocalizations.of(
-                        context,
-                      )!.check_updates_manually,
+                      text: AppLocalizations.of(context)!
+                          .check_updates_manually,
                       fontSize: 16,
                     ),
                     ValueListenableBuilder(
                       valueListenable: Themed.instance.themeNotifier,
                       builder: (context, _, _) {
-                        return FluiTextButton(
+                        return FluiButton(
+                          variant: .text,
                           text: AppLocalizations.of(context)!.check_now,
                           backgroundColor: Themed.isDarkMode
                               ? const .fromRGBO(27, 27, 35, 0.7)
@@ -152,7 +152,7 @@ class SettingsScreen extends StatelessWidget {
                       fontSize: 16,
                     ),
                     FluiSwitch(
-                      defaultValue:
+                      initialValue:
                           UserPreferencesManager.getPreference(
                             UserPreferencesKeys.theme,
                           ) ==

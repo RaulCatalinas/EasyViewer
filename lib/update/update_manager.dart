@@ -1,5 +1,5 @@
 import 'package:fluikit/dialogs.dart' show FluiConfirmDialog, FluiInfoDialog;
-import 'package:flutter/material.dart' show BuildContext;
+import 'package:material_ui/material_ui.dart' show BuildContext;
 import 'package:logkeeper/logkeeper.dart' show LogKeeper;
 import 'package:pub_semver/pub_semver.dart' show Version;
 
